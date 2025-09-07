@@ -1,12 +1,13 @@
-import pool from "../config/database";
+import pool from "../config/database.js";
 
 class PatientDoctorMapping {
   static async create(mappingData) {
     const { patient_id, doctor_id, notes } = mappingData;
 
     const query = `
-        INSERT INTO patient_doctor_mapping(patient_id, doctor_id, notes) VALUES($1, $2, $3) RETURNING *`;
-
+      INSERT INTO patient_doctor_mapping (patient_id, doctor_id, notes, created_at, updated_at) 
+      VALUES ($1, $2, $3, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) 
+      RETURNING *`;
     const result = await pool.query(query, [patient_id, doctor_id, notes]);
     return result.rows[0];
   }
@@ -27,15 +28,15 @@ class PatientDoctorMapping {
       SELECT pdm.*, d.first_name, d.last_name, d.specialization
       FROM patient_doctor_mapping pdm
       JOIN doctors d ON pdm.doctor_id = d.id
-      WHERE pdm.patient_id = $1
-    `;
+      WHERE pdm.patient_id = $1`;
+
     const result = await pool.query(query, [patientId]);
     return result.rows;
+
   }
 
   static async delete(id) {
-    const query =
-      "DELETE FROM patient_doctor_mapping WHERE id = $1 RETURNING *";
+    const query = "DELETE FROM patient_doctor_mapping WHERE id = $1 RETURNING *";
     const result = await pool.query(query, [id]);
     return result.rows[0];
   }

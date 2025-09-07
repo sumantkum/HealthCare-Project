@@ -1,11 +1,13 @@
-import pool from '../config/database';
+import pool from '../config/database.js';
 
 class Patient {
     static async create(patientData) {
 
         const {user_id, first_name, last_name, date_of_birth, gender, contact_number, address, medical_history} = patientData;
         const query = `
-        INSER INTO patients (user_id, first_name, last_name, date_of_birth, gender, contact_number, address, medical_history)`;
+            INSERT INTO patients (user_id, first_name, last_name, date_of_birth, gender, contact_number, address, medical_history)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            RETURNING *`;
 
         const result = await pool.query(query, [
             user_id, first_name, last_name, date_of_birth, gender, contact_number, address, medical_history

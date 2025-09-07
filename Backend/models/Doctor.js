@@ -1,10 +1,11 @@
-import pool from "../config/database";
+import pool from "../config/database.js";
 
 class Doctor {
     static async create(doctorData) {
         const {user_id, first_name, last_name, specialization, contact_number, license_number, years_of_experience} = doctorData;
         const query = `
-        INSERT INTO doctors (user_id, first_name, last_name, specialization, contact_number, years_of_experience) VALUES($1, $2, $3, $4, $5, $6, $7) RETURNING *
+            INSERT INTO doctors (user_id, first_name, last_name, specialization, contact_number, license_number, years_of_experience) 
+            VALUES($1, $2, $3, $4, $5, $6, $7) RETURNING *
         `;
 
         const result = await pool.query(query, [
@@ -38,7 +39,7 @@ class Doctor {
     }
 
     static async delete(id) {
-        const query = 'DELETE FROM doctors WHERE id = $1, RETURNING *';
+        const query = 'DELETE FROM doctors WHERE id = $1 RETURNING *';
         const result = await pool.query(query, [id]);
         return result.rows[0];
     }

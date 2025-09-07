@@ -1,4 +1,4 @@
-import pool from "../config/database";
+import pool from "../config/database.js";
 import bcrypt from "bcryptjs";
 
 class User {
@@ -14,6 +14,7 @@ class User {
 
     const result = await pool.query(query, [name, email, hashedPassword]);
     return result.rows[0];
+
   }
 
   static async findByEmail(email) {

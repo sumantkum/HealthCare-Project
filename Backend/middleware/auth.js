@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import User from '../models/User';
+import User from '../models/User.js';
 
 
 const authenticate = async(req, res, next) => {
@@ -24,4 +24,4 @@ const authenticate = async(req, res, next) => {
     }
 }
 
-
+export default authenticate;
